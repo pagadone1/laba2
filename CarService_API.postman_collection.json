@@ -1,0 +1,371 @@
+{
+  "info": {
+    "name": "Car Service API (PO2 Abh1)",
+    "description": "Коллекция для API автосервиса",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "customerId",
+      "value": "1"
+    },
+    {
+      "key": "vehicleId",
+      "value": "1"
+    },
+    {
+      "key": "mechanicId",
+      "value": "1"
+    },
+    {
+      "key": "partId",
+      "value": "1"
+    },
+    {
+      "key": "serviceOrderId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Иван Иванов\",\n  \"email\": \"ivan@example.com\",\n  \"phone\": \"+79001234567\"\n}"
+            },
+            "url": "{{baseUrl}}/api/customers"
+          }
+        },
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/customers"
+          }
+        },
+        {
+          "name": "Get Customer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/customers/{{customerId}}"
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Иван Иванов\",\n  \"email\": \"ivan.updated@example.com\",\n  \"phone\": \"+79009876543\"\n}"
+            },
+            "url": "{{baseUrl}}/api/customers/{{customerId}}"
+          }
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/customers/{{customerId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "Create Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plateNumber\": \"А123ВС77\",\n  \"model\": \"Toyota Camry\",\n  \"year\": 2020,\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/vehicles"
+          }
+        },
+        {
+          "name": "Get All Vehicles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicles"
+          }
+        },
+        {
+          "name": "Get Vehicles by Owner",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles?ownerId={{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles"],
+              "query": [{"key": "ownerId", "value": "{{customerId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Get Vehicle by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicles/{{vehicleId}}"
+          }
+        },
+        {
+          "name": "Update Vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plateNumber\": \"А123ВС77\",\n  \"model\": \"Toyota Camry\",\n  \"year\": 2021,\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/vehicles/{{vehicleId}}"
+          }
+        },
+        {
+          "name": "Delete Vehicle",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/vehicles/{{vehicleId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mechanics",
+      "item": [
+        {
+          "name": "Create Mechanic",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Пётр Механиков\",\n  \"specialization\": \"Двигатель\"\n}"
+            },
+            "url": "{{baseUrl}}/api/mechanics"
+          }
+        },
+        {
+          "name": "Get All Mechanics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/mechanics"
+          }
+        },
+        {
+          "name": "Get Mechanic by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/mechanics/{{mechanicId}}"
+          }
+        },
+        {
+          "name": "Update Mechanic",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Пётр Механиков\",\n  \"specialization\": \"Двигатель и ходовая\"\n}"
+            },
+            "url": "{{baseUrl}}/api/mechanics/{{mechanicId}}"
+          }
+        },
+        {
+          "name": "Delete Mechanic",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/mechanics/{{mechanicId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parts",
+      "item": [
+        {
+          "name": "Create Part",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Масляный фильтр\",\n  \"price\": 500.00,\n  \"quantity\": 20\n}"
+            },
+            "url": "{{baseUrl}}/api/parts"
+          }
+        },
+        {
+          "name": "Get All Parts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/parts"
+          }
+        },
+        {
+          "name": "Get Low Stock Parts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/parts?lowStockThreshold=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "parts"],
+              "query": [{"key": "lowStockThreshold", "value": "5"}]
+            }
+          }
+        },
+        {
+          "name": "Get Part by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/parts/{{partId}}"
+          }
+        },
+        {
+          "name": "Update Part",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Масляный фильтр\",\n  \"price\": 550.00,\n  \"quantity\": 25\n}"
+            },
+            "url": "{{baseUrl}}/api/parts/{{partId}}"
+          }
+        },
+        {
+          "name": "Delete Part",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/parts/{{partId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Service Orders",
+      "item": [
+        {
+          "name": "Create Service Order",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": 1,\n  \"customerId\": 1,\n  \"mechanicId\": 1,\n  \"partIds\": [1],\n  \"laborCost\": 3000.00,\n  \"requiredTasksCompleted\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/service-orders"
+          }
+        },
+        {
+          "name": "Get All Service Orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/service-orders"
+          }
+        },
+        {
+          "name": "Get Orders by Customer",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/service-orders?customerId={{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "service-orders"],
+              "query": [{"key": "customerId", "value": "{{customerId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Get Orders by Vehicle",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/service-orders?vehicleId={{vehicleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "service-orders"],
+              "query": [{"key": "vehicleId", "value": "{{vehicleId}}"}]
+            }
+          }
+        },
+        {
+          "name": "Get Orders by Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/service-orders?status=OPEN",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "service-orders"],
+              "query": [{"key": "status", "value": "OPEN"}]
+            }
+          }
+        },
+        {
+          "name": "Get Service Order by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/service-orders/{{serviceOrderId}}"
+          }
+        },
+        {
+          "name": "Update Service Order",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": 1,\n  \"customerId\": 1,\n  \"mechanicId\": 1,\n  \"partIds\": [1, 2],\n  \"laborCost\": 3500.00,\n  \"requiredTasksCompleted\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/service-orders/{{serviceOrderId}}"
+          }
+        },
+        {
+          "name": "Close Service Order",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/service-orders/{{serviceOrderId}}/close"
+          }
+        },
+        {
+          "name": "Delete Service Order",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/service-orders/{{serviceOrderId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Get Revenue",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/revenue"
+          }
+        },
+        {
+          "name": "Get Order Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/order-stats"
+          }
+        }
+      ]
+    }
+  ]
+}
